@@ -1,21 +1,54 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-language="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策 · 序和</title>
-<meta name="description" content="序和（XUHERA）隐私政策">
+<title>隐私政策 · XUHERA</title>
+<meta name="description" content="XUHERA privacy policy">
 <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-<header>
-  <h1>隐私政策</h1>
-  <p class="muted">序和（XUHERA）· 生效日期：2026 年 11 月 28 日（更新）</p>
-  <nav><a href="index.html">首页</a><a href="#en">English</a></nav>
-</header>
-
-<p>本政策说明“序和”iPhone 应用（以下称“本应用”）如何处理你的数据。简要来说：<strong>本应用没有自己的服务器，不收集、不出售你的数据，也不含广告或数据分析工具。</strong>数据保存在你的设备、Apple“健康”和你自己选择的云服务中。</p>
+<style>
+.policy { display: none; }
+html[data-language="zh-Hans"] #zh-Hans, html[data-language="zh-Hant"] #zh-Hant, html[data-language="en"] #en, html[data-language="ja"] #ja, html[data-language="ko"] #ko { display: block; }
+.language-switch { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.5rem; }
+.language-switch button { font:inherit; padding:.45rem .8rem; border:1px solid #879481; border-radius:.5rem; background:transparent; color:inherit; cursor:pointer; }
+.language-switch button[aria-pressed="true"] { background:#315d39; color:white; border-color:#315d39; }
+</style>
+<script>
+(function(){
+  var valid=['zh-Hans','zh-Hant','en','ja','ko'];
+  function browserLanguage(){var l=(navigator.languages && navigator.languages[0] || navigator.language || '').toLowerCase(); if(l.indexOf('zh')===0)return /hant|tw|hk|mo/.test(l)?'zh-Hant':'zh-Hans'; if(l.indexOf('ja')===0)return 'ja'; if(l.indexOf('ko')===0)return 'ko'; return 'en';}
+  var q=new URLSearchParams(location.search).get('lang');
+  var hash=location.hash==='#en'?'en':null;
+  var saved=null; try{saved=localStorage.getItem('xuhera-privacy-language');}catch(e){}
+  var chosen=valid.indexOf(q)>=0?q:hash || (valid.indexOf(saved)>=0?saved:browserLanguage());
+  document.documentElement.dataset.language=chosen;
+  document.documentElement.lang=chosen;
+  window.xuheraSetLanguage=function(lang){
+    if(valid.indexOf(lang)<0)return;
+    document.documentElement.dataset.language=lang; document.documentElement.lang=lang;
+    var titles={'zh-Hans':'隐私政策','zh-Hant':'隱私權政策',en:'Privacy Policy',ja:'プライバシーポリシー',ko:'개인정보 처리방침'};
+    document.title=titles[lang]+' · XUHERA';
+    var heading=document.getElementById('page-title'); if(heading)heading.textContent=titles[lang];
+    document.querySelectorAll('[data-set-language]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setLanguage===lang));});
+    try{localStorage.setItem('xuhera-privacy-language',lang);}catch(e){}
+    var url=new URL(location.href);url.searchParams.set('lang',lang);url.hash='';history.replaceState(null,'',url);
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('[data-set-language]').forEach(function(b){b.addEventListener('click',function(){window.xuheraSetLanguage(b.dataset.setLanguage);});});
+    window.xuheraSetLanguage(chosen);
+  });
+})();
+</script>
+</head><body><main><header>
+<h1 id="page-title">隐私政策</h1>
+<nav class="language-switch" aria-label="Language / 语言">
+<button type="button" data-set-language="zh-Hans" lang="zh-Hans">简体中文</button>
+<button type="button" data-set-language="zh-Hant" lang="zh-Hant">繁體中文</button>
+<button type="button" data-set-language="en" lang="en">English</button>
+<button type="button" data-set-language="ja" lang="ja">日本語</button>
+<button type="button" data-set-language="ko" lang="ko">한국어</button>
+</nav></header>
+<section class="policy" id="zh-Hans" lang="zh-Hans"><p class="muted">序和（XUHERA）· 生效日期：2026 年 11 月 28 日（更新）</p><p>本政策说明“序和”iPhone 应用（以下称“本应用”）如何处理你的数据。简要来说：<strong>本应用没有自己的服务器，不收集、不出售你的数据，也不含广告或数据分析工具。</strong>数据保存在你的设备、Apple“健康”和你自己选择的云服务中。</p>
 
 <h2>1. 本应用处理哪些数据</h2>
 <h3>Apple“健康”（HealthKit）</h3>
@@ -87,11 +120,81 @@
 <p>本应用不面向 13 岁以下儿童，也不会有意收集他们的个人信息。</p>
 
 <h2>8. 政策变更与联系</h2>
-<p>本政策如有变更，会更新本页面和上方的生效日期。如对本政策或你的个人信息有任何问题、意见或请求，请联系：<a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p>
+<p>本政策如有变更，会更新本页面和上方的生效日期。如对本政策或你的个人信息有任何问题、意见或请求，请联系：<a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p></section>
+<section class="policy" id="zh-Hant" lang="zh-Hant"><p class="muted">序和（XUHERA）· 生效日期：2026 年 11 月 28 日（更新）</p><p>本政策說明“序和”iPhone 應用（以下稱“本應用”）如何處理你的數據。簡要來說：<strong>本應用沒有自己的服務器，不收集、不出售你的數據，也不含廣告或數據分析工具。</strong>數據保存在你的設備、Apple“健康”和你自己選擇的雲服務中。</p>
 
-<section class="lang" id="en">
-  <h2>Privacy Policy (English)</h2>
-  <p class="muted">XUHERA · Effective November 28, 2026</p>
+<h2>1. 本應用處理哪些數據</h2>
+<h3>Apple“健康”（HealthKit）</h3>
+<p>經你授權後，本應用會讀取睡眠階段、睡眠期間的心率、心率變異性、呼吸頻率、血氧和手腕溫度、體重、體脂率、去脂體重、BMI、身高、出生日期和性別，用於顯示趨勢和生成摘要；還會讀取每日的心率、靜息心率、心率變異性、步行平均心率、最大攝氧量、血氧、呼吸頻率、步數、步行距離、活動能量、鍛鍊和站立時間、耳機音量、睡眠呼吸紊亂、日光時長、正念時長、體能訓練記錄和心電圖結果，以及你在“健康”中記錄的心情、經期、咖啡因和飲酒（性行為記錄僅在你於“私密健康”中開啟後讀取，見下文），用於在本機計算綜合評分（睡眠、恢復、活動、聽覺）和生理壓力，並在“身體”頁顯示近 30 天趨勢；經期僅用於在經期前後減弱心率對壓力分的影響，心情僅用於和壓力一起顯示。評分只在本機計算和顯示。這些每日數據默認不會寫入摘要、不會同步，也不會發送給 AI 服務；只有當你在生成就診摘要時主動開啟“附上心率、活動與心電圖”，所選週期的每週靜息心率、心率變異性、步數、鍛鍊、睡眠呼吸紊亂、血氧和心電圖結果才會寫入該摘要，並隨摘要按第 2 節同步，在你確認聯網 AI 分析時一併發送；心電圖只讀取分類結果和平均心率，不讀取波形；也會把體重、體脂率、去脂體重、BMI 以及你記錄的飲食熱量和營養素寫入“健康”。“健康”數據不會用於廣告，不會出售，也不會提供給第三方，除非是你在下文第 2 節中主動選擇的服務。</p>
+<h3>你在應用內輸入的內容</h3>
+<p>複診記錄（症狀、醫生方案、處方、備註、下次複診日期和想問醫生的問題）、用藥與服藥打卡、藥物副作用記錄、量表答案和分數（如 PHQ-9、GAD-7，以及 ISI、ESS、PSQI、PROMIS 睡眠量表、SCI 和 STOP-Bang 等睡眠量表；STOP-Bang 包含關於打鼾、高血壓、BMI、年齡、頸圍和性別的是/否回答）、睡眠日記、睡眠窗口計劃、睡眠與症狀摘要、家庭成員資料（名字、身高、出生年份、性別）、身體測量記錄、目標和飲食記錄。這些內容保存在本機；小組件和 Apple Watch 上顯示的睡眠與用藥信息也只保存在你自己的設備上。</p>
+<h3>藍牙體脂秤</h3>
+<p>本應用通過藍牙讀取體脂秤的體重和阻抗，並把身高、年齡和性別發送給秤，以便測量體脂。連接日誌只保存在本機，你可以自行導出或清空。</p>
+<h3>相機</h3>
+<p>你選擇拍照記錄飲食時，照片用於識別食物和熱量（見第 2 節 AI 分析）。你拍攝化驗單或處方時，文字識別在設備上完成，照片不會保存，也不會上傳。</p>
+<h3>私密健康（性生活記錄與男性功能自評）</h3>
+<p>“私密健康”頁可手動記錄性生活的時間、是否採取保護措施、滿意度和備註，並可填寫國際勃起功能指數簡表（IIEF-5）和早洩診斷工具（PEDT）。經你在該頁的隱私設置中單獨授權後，本應用會讀取 Apple“健康”中的性行為記錄（含是否採取保護措施），並可按你的選擇把手動記錄的時間和保護措施寫入“健康”（不寫入備註和滿意度）。這些屬於敏感個人信息，處理方式如下：</p>
+<ul>
+  <li>保存在本機並使用 iOS 完全文件保護；可選開啟面容 ID、觸控 ID 或設備密碼鎖，可選在“身體”頁隱藏入口。</li>
+  <li>只隨第 2 節所述端到端加密的同步包同步到你自己的其他設備，不寫入可讀的 iCloud 快照，不會出現在小組件、Apple Watch、就診摘要或 PDF 中。</li>
+  <li>家人共享默認不包含；你開啟後，只共享近 30 天的次數和最新自評的分數與分級，不共享具體記錄或備註。</li>
+  <li>默認不用於 AI 分析；你開啟後，只發送統計結果（次數、保護比例、與睡眠/壓力/運動的關聯和自評分數，不含備註和具體日期），使用聯網服務前每次確認。</li>
+  <li>導出 CSV 時默認不包含，需每次單獨勾選；自評提醒通知不顯示具體主題。</li>
+  <li>與睡眠、壓力、運動的關聯分析和自評分級只在本機計算，僅供參考，不是醫療診斷。</li>
+</ul>
+<h3>日曆與相冊</h3>
+<p>你選擇“添加到日曆”時，本應用只寫入下次複診的日程（含提醒和想問醫生的問題），不讀取你的日曆。你保存分享圖片時，本應用只向相冊添加圖片，不讀取你的照片。</p>
+
+<h2>2. 數據會發送到哪裡（均由你主動開啟）</h2>
+<ul>
+  <li><strong>AI 分析：</strong>AI 分析默認“自動選擇”方式：你已連接 ChatGPT 賬號計劃或配置了自定義 API 時優先使用它們，否則使用設備上的本機模型（數據不離開設備）；你也可以在設置中固定只用本機模型。使用聯網方式時，只有在你確認後，才會把當次分析所需的內容（例如摘要中的睡眠明細、症狀、醫生方案、處方和備註、量表分數、服藥依從性和副作用，身體數據，或飲食照片），發送前會在確認頁列出發送給你選擇的服務：OpenAI（通過你登錄的 ChatGPT 賬號計劃）或你自己配置的備用 API。這些服務按其各自的隱私政策處理數據。</li>
+  <li><strong>iCloud 同步：</strong>就診記錄、用藥、睡眠日記、摘要、身體數據和應用設置在上傳前先在本機端到端加密，再保存到你自己的 iCloud 私有數據庫。加密密鑰自動保存在你的 iCloud 鑰匙串中（同樣是端到端加密），只有你登錄同一 Apple ID 的設備能取得；iCloud 中只保存加密後的內容，Apple、本應用開發者和其他任何人都無法讀取。</li>
+  <li><strong>Google Drive 同步（中國大陸商店不提供）：</strong>數據先在本機端到端加密，再上傳到你 Google Drive 的“應用專屬隱藏空間”（appDataFolder）。本應用看不到你 Google Drive 中的其他文件。</li>
+  <li><strong>PikPak WebDAV 同步（中國大陸商店不提供）：</strong>數據同樣先在本機端到端加密，再上傳到你填寫的 WebDAV 地址。</li>
+  <li><strong>家人代看：</strong>你可以主動邀請家人查看一份只讀的睡眠概況：最近 30 晚的睡眠時長與評分、正在使用的藥物與服藥打卡、下次複診日期、量表分數，以及最近一次就診的症狀、醫生方案和處方要點。共享通過 Apple 的 iCloud（CloudKit）共享完成，數據仍保存在你自己的 iCloud 中，內容字段加密保存，本應用開發者無法讀取。家人只能查看、不能修改；你可以隨時移除某位家人或停止共享，停止後家人設備上的副本會自動刪除。</li>
+  <li><strong>分享與導出：</strong>分享圖片、睡眠日記 PDF、就診摘要和 CSV 數據導出只在你主動操作時生成，並通過系統分享面板發送到你選擇的地方。</li>
+</ul>
+<p>所有同步方式使用同一把加密密鑰：默認由本應用隨機生成，只保存在你的 iCloud 鑰匙串中（端到端加密），僅你登錄同一 Apple ID 的設備可以取得；你也可以改為自己設置的同步密碼，它只保存在各設備的鑰匙串中。密鑰和密碼都不會上傳到任何雲盤。Google 和 PikPak 的登錄憑據保存在本機鑰匙串中，不會上傳。</p>
+
+<h2>3. 數據存放地點</h2>
+<p>本應用開發者沒有服務器，不保存你的任何數據。你的數據只存放在以下位置：</p>
+<ul>
+  <li><strong>你的設備：</strong>應用數據保存在 iPhone 上本應用的沙盒中，API 密鑰和登錄憑據保存在本機鑰匙串中。</li>
+  <li><strong>Apple“健康”：</strong>由 Apple 管理，保存在你的設備上；如你開啟了“健康”的 iCloud 同步，也由 Apple 保存在 iCloud 中。</li>
+  <li><strong>iCloud（如開啟）：</strong>保存在你自己的 iCloud 私有數據庫中，且為端到端加密。中國大陸 Apple 賬戶的 iCloud 服務由雲上貴州運營，數據存放在中國境內；其他地區由 Apple 運營。</li>
+  <li><strong>PikPak（如開啟，中國大陸商店不提供）：</strong>加密後保存在你填寫的 PikPak WebDAV 服務器上，存放地點由 PikPak 決定。</li>
+  <li><strong>Google Drive（如開啟，中國大陸商店不提供）：</strong>加密後保存在 Google 的服務器上，可能位於中國境外。</li>
+  <li><strong>AI 分析：</strong>本機模型的分析不離開設備。自定義 API 會把你確認發送的內容傳給你選擇的服務商，存放地點由該服務商決定（國內服務商通常在中國境內）；ChatGPT / OpenAI（中國大陸商店不提供）位於中國境外。</li>
+</ul>
+
+<h2>4. Google 用戶數據</h2>
+<p>你用 Google 賬號登錄時，本應用只申請以下權限：</p>
+<ul>
+  <li><code>openid</code> 和 <code>email</code>：在設置中顯示你登錄的是哪個 Google 賬號；</li>
+  <li><code>https://www.googleapis.com/auth/drive.appdata</code>：在你 Google Drive 的應用專屬隱藏空間中讀寫本應用的加密同步文件。</li>
+</ul>
+<p>這些數據只用於為你提供同步功能。本應用不會把從 Google 獲得的數據用於廣告，不會出售，不會轉交他人，也不會用於訓練 AI 模型；除非你要求，人工不會查看這些數據。</p>
+<p>本應用使用和向任何其他應用傳輸從 Google API 獲得的信息時，將遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務用戶數據政策</a>，包括其中的“有限使用”（Limited Use）要求。</p>
+
+<h2>5. 保存、刪除與撤銷</h2>
+<ul>
+  <li>你可以在應用內刪除複診記錄、摘要、身體記錄和飲食記錄；刪除會在下次同步時傳到你的其他設備。</li>
+  <li>刪除本應用會清除本機數據。“健康”中的數據可在“健康”App 中管理。</li>
+  <li>雲端副本可以在 iCloud、Google Drive（設置 → 管理應用）或 PikPak 中刪除。</li>
+  <li>你可以隨時在應用中退出 Google 賬號，或在 <a href="https://myaccount.google.com/permissions">Google 賬號權限頁面</a>撤銷本應用的訪問權限。</li>
+  <li>首次使用時，你會單獨同意本應用處理健康信息（敏感個人信息）。你可以隨時在 iPhone 的“設置 → 健康 → 數據訪問與設備”中關閉本應用的讀取和寫入權限，以撤回這項同意；撤回不影響此前基於同意已進行的處理。</li>
+  <li>你依法享有查閱、複製、更正、刪除你的個人信息及撤回同意等權利。由於數據都保存在你自己的設備和雲服務中，你可以直接在應用、“健康”App 或相應雲服務中行使；如需幫助，請通過下方郵箱聯繫。</li>
+</ul>
+
+<h2>6. 醫療聲明</h2>
+<p>本應用的睡眠分期、身體成分、睡眠量表（如 ISI、ESS、PSQI、STOP-Bang）的分級、私密健康的分析與 IIEF-5、PEDT 自評分級以及 AI 內容均為估算或參考，不構成診斷或治療建議，請與醫生核對；如有性功能方面的困擾，請諮詢泌尿外科、男科或性醫學門診。</p>
+
+<h2>7. 兒童</h2>
+<p>本應用不面向 13 歲以下兒童，也不會有意收集他們的個人信息。</p>
+
+<h2>8. 政策變更與聯繫</h2>
+<p>本政策如有變更，會更新本頁面和上方的生效日期。如對本政策或你的個人信息有任何問題、意見或請求，請聯繫：<a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p></section>
+<section class="policy" id="en" lang="en"><p class="muted">XUHERA · Effective November 28, 2026</p>
   <p><strong>XUHERA has no servers of its own. It does not collect or sell your data and contains no ads or analytics.</strong> Your data stays on your device, in Apple Health, and in cloud services you choose.</p>
 
   <h3>Data the app handles</h3>
@@ -135,10 +238,6 @@
   <p>On first use you give separate consent to processing your health information (sensitive personal information). You can withdraw it at any time by turning off the app's access in iPhone Settings → Health → Data Access &amp; Devices; this does not affect processing already done with your consent. You have the right to access, copy, correct and delete your personal information and to withdraw consent. As your data is kept on your own devices and cloud services, you can do this directly in the app, the Health app or the cloud service; for help, contact us at the address below.</p>
 
   <h3>Medical disclaimer, children, changes, contact</h3>
-  <p>Sleep stages, body composition, sleep scale grades (such as ISI, ESS, PSQI and STOP-Bang), Private Health analysis, IIEF-5 and PEDT grades, and AI content are estimates for reference, not diagnosis or treatment advice; for sexual health concerns, see a doctor (urology, andrology or sexual medicine). The app is not directed at children under 13. Changes to this policy will be posted on this page with a new effective date. For questions, comments or requests about this policy or your personal information, contact: <a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p>
-</section>
-
-<footer>© 2026 XUHERA</footer>
-</main>
-</body>
-</html>
+  <p>Sleep stages, body composition, sleep scale grades (such as ISI, ESS, PSQI and STOP-Bang), Private Health analysis, IIEF-5 and PEDT grades, and AI content are estimates for reference, not diagnosis or treatment advice; for sexual health concerns, see a doctor (urology, andrology or sexual medicine). The app is not directed at children under 13. Changes to this policy will be posted on this page with a new effective date. For questions, comments or requests about this policy or your personal information, contact: <a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p></section>
+<section class="policy" id="ja" lang="ja"><p class="muted">XUHERA · 発効日：2026年11月28日</p><p>XUHERA は独自のサーバーを持たず、データを収集・販売せず、広告や解析ツールも含みません。データはお使いのデバイス、Apple ヘルスケア、およびご自身が選んだクラウドサービスに保存されます。</p><h2>アプリが扱うデータ</h2><p>Apple ヘルスケア（HealthKit）：許可を得て、睡眠ステージ、睡眠中の心拍数・心拍変動・呼吸数・血中酸素・手首皮膚温、体重、体脂肪率、除脂肪体重、BMI、身長、生年月日、性別を読み取り、傾向表示とサマリーの作成に使用します。また、日々の心拍数、安静時心拍数、心拍変動、歩行時平均心拍数、最大酸素摂取量、血中酸素、呼吸数、歩数、歩行距離、活動エネルギー、エクササイズとスタンド時間、ヘッドフォン音量、睡眠中の呼吸の乱れ、日照時間、マインドフル時間、ワークアウト、心電図の結果、ヘルスケアに記録した気分、月経、カフェイン、飲酒を読み取り、デバイス上で睡眠・回復・活動・聴覚のスコアと生理的ストレスを計算し、身体画面に過去30日間の傾向を表示します。月経は月経前後のストレススコアにおける心拍の影響を弱めるためだけに、気分はストレスと並べて表示するためだけに使用します。スコアはデバイス上でのみ計算・表示されます。これらの日次データは初期設定ではサマリーに追加・同期・AI送信されません。受診サマリー作成時に心拍・活動・心電図の添付を有効にした場合のみ、対象期間の週ごとの安静時心拍数、心拍変動、歩数、運動、呼吸の乱れ、血中酸素、心電図結果が追加され、サマリーと共に同期され、オンラインAI分析を確認した場合に送信されます。心電図は分類結果と平均心拍数のみを読み取り、波形は読み取りません。体重、体組成、記録した栄養情報はヘルスケアに書き込みます。健康データは広告に使わず、販売せず、下記でご自身が選択したサービス以外の第三者に提供しません。</p><p>入力データ：受診記録（次回日付や医師への質問を含む）、服薬と服薬記録、副作用、質問票の回答とスコア（PHQ-9、GAD-7、ISI、ESS、PSQI、PROMIS睡眠尺度、SCI、STOP-Bangなど。STOP-Bangにはいびき、高血圧、BMI、年齢、首囲、性別に関するはい／いいえの回答を含む）、睡眠日誌、睡眠時間帯計画、サマリー、家族のプロフィール、身体測定、目標、食事をデバイスに保存します。ウィジェットやApple Watchに表示する睡眠・服薬情報もご自身のデバイスにのみ保存されます。</p><p>Bluetooth体組成計：体重とインピーダンスを読み取り、体脂肪測定のため身長・年齢・性別を体組成計に送ります。接続ログはデバイスに保存され、エクスポートまたは消去できます。</p><p>カメラ：撮影した食事写真は食物とカロリーの識別に使います。検査結果や処方箋の文字認識はデバイス上で行い、写真は保存・アップロードしません。</p><p>プライベートヘルス：性行為の日時、避妊具等の使用、満足度、メモを記録し、IIEF-5とPEDTに回答できます。専用のプライバシー設定で別途許可した場合にのみヘルスケアの性行為記録を読み取り、選択に応じて日時と避妊具等の使用を書き込みます（メモと満足度は書き込みません）。機微な個人情報として、iOSの完全なファイル保護を使用し、Face ID、Touch IDまたはパスコードでのロックと身体画面の入口の非表示を選べます。同期はご自身のデバイスへのエンドツーエンド暗号化パッケージ内のみで、読み取り可能なiCloudスナップショット、ウィジェット、Apple Watch、受診サマリー、PDFには表示されません。家族共有は初期設定で無効で、有効時も過去30日間の回数と最新の自己評価の点数・区分のみを共有します。AI分析も初期設定で無効で、有効時は回数、予防措置の割合、睡眠・ストレス・運動との関連、自己評価点数などの統計のみを送り、メモや具体的な日付は送りません。オンライン利用は毎回確認します。CSVへの出力は毎回個別に選択する必要があり、リマインダーには具体的な内容を表示しません。関連分析と評価はデバイス上で行う参考情報であり、診断ではありません。</p><p>カレンダーと写真：「カレンダーに追加」は次回受診の予定、通知、医師への質問を書き込むだけで、カレンダーを読み取りません。共有画像を保存する際は写真ライブラリに追加するだけで、写真を読み取りません。</p><h2>データの送信先（ご自身が有効にした場合のみ）</h2><p>AI分析：初期設定では、接続済みのChatGPTプランまたは設定したカスタムAPIを優先し、なければデバイス内モデルを使います。デバイス内モデルのみに固定することもできます。オンライン利用では、確認画面に示す今回の分析に必要な睡眠、症状、診療方針、処方、メモ、質問票スコア、服薬状況、副作用、身体データ、食事写真などを、確認後に選択したOpenAI（ChatGPTプラン経由）または設定したAPIへ送信します。各サービスのプライバシーポリシーが適用されます。</p><p>iCloud同期：受診記録、服薬、睡眠日誌、サマリー、身体データ、設定をデバイス上でエンドツーエンド暗号化し、ご自身のiCloudプライベートデータベースに保存します。鍵はエンドツーエンド暗号化されたiCloudキーチェーンに保存され、同じApple IDでサインインしたデバイスのみが取得できます。Appleや開発者を含む他者は暗号化された内容を読めません。</p><p>Google Drive同期：中国本土のApp Storeでは提供されません。データはデバイス上でエンドツーエンド暗号化してDriveのアプリ専用非表示領域（appDataFolder）に保存します。他のDriveファイルにはアクセスしません。</p><p>PikPak WebDAV同期：中国本土のApp Storeでは提供されません。データをデバイス上でエンドツーエンド暗号化し、入力したWebDAVアドレスにアップロードします。</p><p>家族の閲覧：招待した家族は、直近30夜の睡眠時間とスコア、現在の薬と服薬記録、次回受診日、質問票スコア、直近受診の症状・診療方針・処方の要点を読み取り専用で閲覧できます。AppleのiCloud（CloudKit）共有を使い、データはご自身のiCloudに保存され、内容のフィールドは暗号化され、開発者は読めません。家族は編集できず、いつでも招待の削除や共有の停止ができ、その際に家族のデバイス上のコピーは自動削除されます。</p><p>共有とエクスポート：画像、睡眠日誌PDF、受診サマリー、CSVは操作した場合のみ生成し、システムの共有画面を通じて選んだ場所へ送ります。</p><p>全同期方法で同じ暗号鍵を使います。通常はアプリがランダムに生成し、iCloudキーチェーンにのみ保存します。代わりに独自の同期パスワードを設定でき、各デバイスのキーチェーンにのみ保存されます。鍵やパスワードはクラウドドライブにアップロードしません。GoogleとPikPakの認証情報もデバイスのキーチェーンに保存し、アップロードしません。</p><h2>保存場所</h2><p>開発者は独自サーバーを持たず、データを保存しません。アプリデータはiPhoneのアプリ領域、APIキーと認証情報はキーチェーンに保存されます。Apple ヘルスケアのデータはAppleがデバイス上で管理し、ヘルスケアのiCloud同期が有効ならiCloudにも保存します。iCloud同期はご自身のプライベートデータベースに暗号化して保存します。中国本土のAppleアカウント向けiCloudはGCBDが運営し中国国内に保存され、それ以外はAppleが運営します。PikPakとGoogle Driveは有効時に暗号化データをそれぞれ選択したPikPakサーバーとGoogleのサーバーに保存します（中国本土のApp Storeでは提供されません）。保存場所は各事業者によります。デバイス内AIのデータは外部に出ません。カスタムAPIに送信したデータの保存場所はサービス事業者によって決まり、ChatGPT／OpenAIは中国国外です。</p><h2>Googleユーザーデータ</h2><p>Googleログイン時に要求する権限は、ログイン中のアカウントを表示する openid と email、およびDriveのアプリ専用領域の暗号化同期ファイルを読み書きする https://www.googleapis.com/auth/drive.appdata のみです。このデータは同期の提供のみに使用し、広告、販売、第三者への移転、AIモデルの学習には使用せず、ご依頼がない限り人が閲覧しません。Google APIから取得した情報の利用・他のアプリへの転送は、限定使用要件を含むGoogle APIサービスユーザーデータポリシーに従います。</p><p><a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a></p><h2>保存、削除、権限の撤回</h2><p>アプリ内で記録を削除でき、削除は次回同期時に他のデバイスに反映されます。アプリの削除でローカルデータが消去され、ヘルスケアのデータはヘルスケアアプリで管理できます。クラウドのコピーはiCloud、Google Drive（設定→アプリの管理）、PikPakで削除できます。アプリでGoogleからログアウトするか、Googleアカウントの権限ページでアクセスを取り消せます。初回利用時に健康情報の処理に個別同意します。iPhoneの「設定→ヘルスケア→データアクセスとデバイス」でアクセスを無効にして同意を撤回できますが、それ以前の同意に基づく処理には影響しません。法令に基づく閲覧、コピー、訂正、削除、同意撤回の権利は、アプリ、ヘルスケアまたは各クラウドサービスで行使でき、サポートが必要な場合はご連絡ください。</p><p><a href="https://myaccount.google.com/permissions">Google Account permissions</a></p><h2>医療上の注意、子ども、変更、お問い合わせ</h2><p>睡眠ステージ、体組成、睡眠尺度の評価、プライベートヘルス分析、IIEF-5・PEDTの自己評価、AIの内容は推定または参考情報であり、診断や治療の助言ではありません。医師に確認し、性機能の悩みは泌尿器科、男性科または性医学の医師に相談してください。本アプリは13歳未満の子どもを対象とせず、意図的にその個人情報を収集しません。ポリシーを変更する場合はこのページと発効日を更新します。ご質問、ご意見、ご要望は下記までご連絡ください。</p><p><a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p></section><section class="policy" id="ko" lang="ko"><p class="muted">XUHERA · 시행일: 2026년 11월 28일</p><p>XUHERA는 자체 서버가 없으며 데이터를 수집하거나 판매하지 않고 광고나 분석 도구를 포함하지 않습니다. 데이터는 기기, Apple 건강 및 사용자가 선택한 클라우드 서비스에 저장됩니다.</p><h2>앱이 처리하는 데이터</h2><p>Apple 건강(HealthKit): 사용자의 허락을 받아 수면 단계, 수면 중 심박수·심박 변이도·호흡수·혈중 산소·손목 온도, 체중, 체지방률, 제지방량, BMI, 키, 생년월일, 성별을 읽어 추세를 표시하고 요약을 생성합니다. 또한 일별 심박수, 안정 시 심박수, 심박 변이도, 걷기 평균 심박수, 최대 산소 섭취량, 혈중 산소, 호흡수, 걸음 수, 걷기 거리, 활동 에너지, 운동 및 서 있기 시간, 헤드폰 음량, 수면 중 호흡 장애, 일광 노출 시간, 마음 챙기기 시간, 운동 기록, 심전도 결과와 건강 앱에 기록한 기분, 생리, 카페인 및 음주를 읽어 기기에서 수면·회복·활동·청력 점수와 생리적 스트레스를 계산하고 신체 화면에 최근 30일 추세를 표시합니다. 생리 정보는 생리 전후 스트레스 점수에서 심박수의 영향을 완화하는 데에만, 기분은 스트레스와 함께 표시하는 데에만 사용합니다. 점수는 기기에서만 계산·표시됩니다. 일별 데이터는 기본적으로 요약에 포함되거나 동기화되거나 AI에 전송되지 않습니다. 진료 요약을 생성할 때 심박수·활동·심전도 첨부를 켠 경우에만 해당 기간의 주별 안정 시 심박수, 심박 변이도, 걸음 수, 운동, 호흡 장애, 혈중 산소 및 심전도 결과가 포함되어 요약과 함께 동기화되고 온라인 AI 분석을 확인하면 전송됩니다. 심전도는 분류 결과와 평균 심박수만 읽고 파형은 읽지 않습니다. 체중, 체성분과 기록한 영양 정보는 건강 앱에 씁니다. 건강 데이터는 광고에 사용하거나 판매하지 않으며 아래에서 사용자가 선택한 서비스를 제외한 제3자에게 제공하지 않습니다.</p><p>직접 입력한 내용: 진료 기록(다음 진료일과 의사에게 할 질문 포함), 약물 및 복약 기록, 부작용, 설문 답변과 점수(PHQ-9, GAD-7 및 ISI, ESS, PSQI, PROMIS 수면 척도, SCI, STOP-Bang 등; STOP-Bang에는 코골이, 고혈압, BMI, 나이, 목둘레, 성별에 대한 예·아니요 답변 포함), 수면 일지, 수면 시간 계획, 요약, 가족 프로필, 신체 측정, 목표, 식사를 기기에 저장합니다. 위젯과 Apple Watch에 표시되는 수면 및 복약 정보도 사용자의 기기에만 저장됩니다.</p><p>블루투스 체지방계: 체중과 임피던스를 읽고 체지방 측정을 위해 키, 나이, 성별을 체중계에 전송합니다. 연결 기록은 기기에 저장되며 내보내거나 지울 수 있습니다.</p><p>카메라: 촬영한 식사 사진은 음식과 칼로리 인식에 사용합니다. 검사 결과지나 처방전의 문자 인식은 기기에서 이루어지며 사진은 저장하거나 업로드하지 않습니다.</p><p>민감 건강: 성행위 시간, 보호 조치 여부, 만족도와 메모를 기록하고 IIEF-5 및 PEDT 설문을 작성할 수 있습니다. 해당 화면의 개인정보 설정에서 별도로 허용한 경우에만 Apple 건강의 성행위 기록을 읽으며, 선택에 따라 기록한 시간과 보호 조치 여부를 건강에 씁니다(메모와 만족도는 쓰지 않음). 민감한 개인정보는 iOS 완전 파일 보호로 기기에 저장되며 Face ID, Touch ID 또는 암호 잠금과 신체 화면의 진입점 숨김을 선택할 수 있습니다. 사용자의 다른 기기로 종단간 암호화된 동기화 패키지에서만 동기화되며 읽을 수 있는 iCloud 스냅샷, 위젯, Apple Watch, 진료 요약 또는 PDF에는 표시되지 않습니다. 가족 공유는 기본적으로 꺼져 있으며 켜더라도 최근 30일 횟수와 최신 자가평가 점수·등급만 공유합니다. AI 분석도 기본적으로 꺼져 있으며 켠 경우 횟수, 보호 비율, 수면·스트레스·운동과의 관계 및 자가평가 점수 등 통계만 전송하고 메모와 구체적인 날짜는 전송하지 않습니다. 온라인 서비스는 매번 확인합니다. CSV 내보내기에는 매번 별도 선택해야 포함되며 알림에는 구체적인 주제가 표시되지 않습니다. 연관 분석과 자가평가는 기기에서 계산하는 참고 정보이며 진단이 아닙니다.</p><p>캘린더와 사진: ‘캘린더에 추가’는 다음 진료 일정과 알림, 의사에게 할 질문만 쓰고 캘린더는 읽지 않습니다. 공유 이미지를 저장할 때 사진 보관함에 추가만 하며 사진을 읽지 않습니다.</p><h2>데이터 전송 대상(사용자가 켠 경우에만)</h2><p>AI 분석: 기본 자동 선택에서는 연결한 ChatGPT 요금제 또는 설정한 사용자 지정 API를 우선 사용하고, 없으면 기기 내 모델을 사용합니다. 설정에서 기기 내 모델만 사용하도록 선택할 수 있습니다. 온라인 사용 시 확인 화면에 표시되는 해당 분석에 필요한 수면 정보, 증상, 의사 계획, 처방과 메모, 설문 점수, 복약 이행과 부작용, 신체 데이터 또는 식사 사진 등을 확인 후 선택한 OpenAI(ChatGPT 요금제 경유) 또는 설정한 API로 보냅니다. 각 서비스의 개인정보 처리방침이 적용됩니다.</p><p>iCloud 동기화: 진료 기록, 약물, 수면 일지, 요약, 신체 데이터와 설정을 기기에서 종단간 암호화한 후 사용자의 iCloud 개인 데이터베이스에 저장합니다. 키는 종단간 암호화된 iCloud 키체인에 저장되며 같은 Apple ID로 로그인한 기기만 얻을 수 있습니다. Apple과 개발자를 포함한 다른 사람은 암호화된 내용을 읽을 수 없습니다.</p><p>Google Drive 동기화: 중국 본토 App Store에서는 제공되지 않습니다. 기기에서 종단간 암호화한 뒤 Drive의 앱 전용 숨김 공간(appDataFolder)에 저장하며 다른 Drive 파일에는 접근하지 않습니다.</p><p>PikPak WebDAV 동기화: 중국 본토 App Store에서는 제공되지 않습니다. 데이터를 기기에서 종단간 암호화한 후 입력한 WebDAV 주소에 업로드합니다.</p><p>가족 열람: 초대한 가족은 최근 30일 밤의 수면 시간과 점수, 현재 약물과 복약 기록, 다음 진료일, 설문 점수, 최근 진료의 증상·의사 계획·처방 요점을 읽기 전용으로 볼 수 있습니다. Apple iCloud(CloudKit) 공유를 사용하며 데이터는 사용자의 iCloud에 저장되고 내용 필드가 암호화되어 개발자는 읽을 수 없습니다. 가족은 수정할 수 없으며 언제든 가족을 제거하거나 공유를 중지할 수 있고 이때 가족 기기의 사본이 자동 삭제됩니다.</p><p>공유와 내보내기: 공유 이미지, 수면 일지 PDF, 진료 요약 및 CSV는 사용자가 요청할 때만 생성하고 시스템 공유 화면을 통해 선택한 곳으로 보냅니다.</p><p>모든 동기화 방식은 같은 암호화 키를 사용합니다. 기본적으로 앱이 무작위 생성해 iCloud 키체인에만 저장하며, 대신 직접 동기화 암호를 설정할 수 있고 이는 각 기기의 키체인에만 저장됩니다. 키와 암호는 클라우드 드라이브에 업로드하지 않습니다. Google과 PikPak 로그인 정보도 기기 키체인에만 저장하고 업로드하지 않습니다.</p><h2>데이터 저장 위치</h2><p>개발자는 자체 서버가 없으며 데이터를 저장하지 않습니다. 앱 데이터는 iPhone의 앱 저장 공간에, API 키와 로그인 정보는 기기 키체인에 저장됩니다. Apple 건강 데이터는 Apple이 기기에서 관리하며 건강의 iCloud 동기화가 켜진 경우 iCloud에도 저장됩니다. iCloud 동기화는 사용자의 개인 데이터베이스에 암호화하여 저장합니다. 중국 본토 Apple 계정의 iCloud는 GCBD가 운영하고 중국에 저장되며 그 외 지역은 Apple이 운영합니다. PikPak과 Google Drive를 켜면 암호화된 데이터를 각각 사용자가 입력한 PikPak 서버와 Google 서버에 저장합니다(중국 본토 App Store에서는 제공되지 않음). 위치는 각 제공업체가 결정합니다. 기기 내 AI 데이터는 기기를 벗어나지 않습니다. 사용자 지정 API로 보내는 데이터의 저장 위치는 제공업체가 결정하며 ChatGPT／OpenAI는 중국 밖에 있습니다.</p><h2>Google 사용자 데이터</h2><p>Google 로그인 시 로그인 계정 표시를 위한 openid와 email, Drive의 앱 전용 공간에서 암호화된 동기화 파일을 읽고 쓰기 위한 https://www.googleapis.com/auth/drive.appdata 권한만 요청합니다. 데이터는 동기화 제공에만 사용하며 광고, 판매, 타인에게 이전 또는 AI 모델 학습에 사용하지 않고 요청하지 않는 한 사람이 열람하지 않습니다. Google API에서 받은 정보의 사용 및 다른 앱으로의 전송은 제한적 사용 요건을 포함한 Google API 서비스 사용자 데이터 정책을 따릅니다.</p><p><a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a></p><h2>보관, 삭제 및 접근 권한 철회</h2><p>앱에서 기록을 삭제할 수 있으며 삭제 내용은 다음 동기화 때 다른 기기에 반영됩니다. 앱을 삭제하면 기기 내 데이터가 지워지며 건강 데이터는 건강 앱에서 관리합니다. 클라우드 사본은 iCloud, Google Drive(설정→앱 관리) 또는 PikPak에서 삭제할 수 있습니다. 앱에서 Google 로그아웃을 하거나 Google 계정 권한 페이지에서 접근을 철회할 수 있습니다. 처음 사용할 때 건강정보 처리에 별도로 동의합니다. iPhone 설정→건강→데이터 접근 및 기기에서 접근을 꺼 동의를 철회할 수 있으며 이전에 동의에 따라 처리한 내용에는 영향을 미치지 않습니다. 법에 따른 열람, 복사, 정정, 삭제 및 동의 철회 권리는 앱, 건강 앱 또는 해당 클라우드 서비스에서 행사할 수 있으며 도움이 필요하면 연락해 주세요.</p><p><a href="https://myaccount.google.com/permissions">Google Account permissions</a></p><h2>의료 고지, 아동, 변경 및 연락처</h2><p>수면 단계, 체성분, 수면 척도 등급, 민감 건강 분석, IIEF-5·PEDT 자가평가와 AI 내용은 추정 또는 참고 정보이며 진단이나 치료 조언이 아닙니다. 의사에게 확인하고 성 기능에 관한 우려가 있으면 비뇨의학과, 남성의학 또는 성의학 진료를 받으세요. 앱은 만 13세 미만 아동을 대상으로 하지 않으며 그들의 개인정보를 의도적으로 수집하지 않습니다. 방침이 변경되면 이 페이지와 시행일을 업데이트합니다. 질문, 의견 또는 요청은 아래로 연락해 주세요.</p><p><a href="mailto:bytevalley@outlook.com">bytevalley@outlook.com</a></p></section>
+<footer>© 2026 XUHERA</footer></main></body></html>
