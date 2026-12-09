@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>序和 · 睡眠与症状摘要</title>
+<style>
+:root { --bg:#f2f1f6; --card:#fff; --text:#1d1b26; --muted:#5f5b6e; --accent:#b8653a; --line:#e4e1ee; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14131b; --card:#1d1b26; --text:#f0eef6; --muted:#a9a4ba; --accent:#e39566; --line:#2f2c3b; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Helvetica Neue", sans-serif; }
+main { max-width:880px; margin:0 auto; padding:24px 12px calc(48px + env(safe-area-inset-bottom)); }
+header { padding:0 6px 14px; }
+h1 { font-size:22px; margin:0 0 2px; }
+.muted { color:var(--muted); font-size:14px; }
+.notice { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 14px; font-size:14px; color:var(--muted); }
+.state { text-align:center; padding:72px 20px; color:var(--muted); }
+.state h2 { color:var(--text); font-size:19px; margin:0 0 8px; }
+.page { display:block; width:100%; height:auto; background:#fff; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin:0 0 12px; }
+footer { padding:12px 6px; font-size:12px; color:var(--muted); text-align:center; }
+.spinner { width:28px; height:28px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; margin:0 auto 14px; animation:spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main id="app"><div class="state"><div class="spinner"></div><p id="loading"></p></div></main>
+<script>
+"use strict";
+// Doctor links from the Xuhera app (see Xuhera/Models/DoctorLink.swift).
+// The link is …/r/#1.<token>.<key> (1d: development). The fragment never leaves the browser: this page fetches the
+// sealed parts <token>-0 … from the app's CloudKit public database and decrypts them here with AES-256-GCM.
+//
+// CloudKit Console → iCloud.com.xuhera.ios → Tokens & Keys → API Tokens: one per environment, with
+// "Allowed Origins" set to https://bytevalley.github.io. These tokens are meant to be public: they only
+// allow reading the public database from this site.
+const CONTAINER = "iCloud.com.xuhera.ios";
+const API_TOKENS = { production: "", development: "" };
+
+const TEXT = {
+  "zh-Hans": { loading:"正在打开摘要…", title:"睡眠与症状摘要", period:"统计周期", created:"生成于", expires:"链接有效至", notice:"这份摘要由患者通过“序和”App 分享，内容来自患者自己的记录和设备数据，仅供就诊参考。请勿转发。", invalid:"链接不完整", invalidText:"请让患者重新发送链接，或直接扫描 App 里的二维码。", gone:"链接已失效", goneText:"患者已撤销这个链接，或链接已经过期。请让患者重新生成。", expired:"链接已过期", failed:"暂时打不开", failedText:"网络或 iCloud 暂时不可用，请稍后刷新重试。", setup:"查看服务尚未配置。", page:"第 %d 页" },
+  "zh-Hant": { loading:"正在開啟摘要…", title:"睡眠與症狀摘要", period:"統計週期", created:"產生於", expires:"連結有效至", notice:"這份摘要由患者透過「序和」App 分享，內容來自患者自己的紀錄與裝置資料，僅供就診參考。請勿轉傳。", invalid:"連結不完整", invalidText:"請患者重新傳送連結，或直接掃描 App 裡的 QR 碼。", gone:"連結已失效", goneText:"患者已撤銷這個連結，或連結已經過期。請患者重新產生。", expired:"連結已過期", failed:"暫時無法開啟", failedText:"網路或 iCloud 暫時無法使用，請稍後重新整理。", setup:"檢視服務尚未設定。", page:"第 %d 頁" },
+  "en": { loading:"Opening the summary…", title:"Sleep & Symptom Summary", period:"Period", created:"Created", expires:"Link valid until", notice:"Shared by the patient from the XUHERA app. It comes from the patient's own records and device data and is for reference at the visit. Please don't forward it.", invalid:"Incomplete link", invalidText:"Ask the patient to send the link again, or scan the QR code in the app.", gone:"Link no longer available", goneText:"The patient revoked this link, or it expired. Ask them to create a new one.", expired:"Link expired", failed:"Can't open right now", failedText:"The network or iCloud isn't available. Please reload in a moment.", setup:"This viewer isn't set up yet.", page:"Page %d" },
+  "ja": { loading:"サマリーを開いています…", title:"睡眠と症状のサマリー", period:"期間", created:"作成", expires:"リンクの有効期限", notice:"患者が XUHERA アプリから共有したもので、患者自身の記録と機器のデータに基づく受診時の参考資料です。転送しないでください。", invalid:"リンクが不完全です", invalidText:"患者にリンクを再送してもらうか、アプリの QR コードを読み取ってください。", gone:"リンクは無効です", goneText:"患者がリンクを取り消したか、期限が切れました。新しく作成してもらってください。", expired:"リンクの期限が切れました", failed:"現在開けません", failedText:"ネットワークまたは iCloud を利用できません。しばらくしてから再読み込みしてください。", setup:"表示の設定がまだ完了していません。", page:"%d ページ" },
+  "ko": { loading:"요약을 여는 중…", title:"수면 및 증상 요약", period:"기간", created:"생성", expires:"링크 유효 기간", notice:"환자가 XUHERA 앱에서 공유한 자료로, 환자 본인의 기록과 기기 데이터를 바탕으로 한 진료 참고용입니다. 다른 사람에게 전달하지 마세요.", invalid:"링크가 완전하지 않습니다", invalidText:"환자에게 링크를 다시 보내 달라고 하거나 앱의 QR 코드를 스캔하세요.", gone:"링크를 사용할 수 없습니다", goneText:"환자가 링크를 취소했거나 기간이 지났습니다. 새로 만들어 달라고 하세요.", expired:"링크가 만료되었습니다", failed:"지금은 열 수 없습니다", failedText:"네트워크 또는 iCloud를 사용할 수 없습니다. 잠시 후 새로고침하세요.", setup:"보기 설정이 아직 완료되지 않았습니다.", page:"%d페이지" }
+};
+
+function pickLanguage(code) {
+  const c = (code || "").toLowerCase().replace("_", "-");
+  if (c.startsWith("zh")) return /hant|tw|hk|mo/.test(c) ? "zh-Hant" : "zh-Hans";
+  for (const l of ["en", "ja", "ko"]) if (c.startsWith(l)) return l;
+  return null;
+}
+let lang = pickLanguage(navigator.language) || "en";
+const t = key => TEXT[lang][key];
+const app = document.getElementById("app");
+document.getElementById("loading").textContent = t("loading");
+
+function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  for (const child of [].concat(children || [])) node.append(child);
+  return node;
+}
+function showState(title, text) {
+  app.replaceChildren(el("div", { class: "state" }, [el("h2", {}, title), el("p", {}, text)]));
+  document.title = title;
+}
+
+function base64UrlToBytes(text) {
+  const b64 = text.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((text.length + 3) % 4);
+  return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+}
+
+async function lookup(environment, names) {
+  const token = API_TOKENS[environment];
+  if (!token) throw Object.assign(new Error("setup"), { kind: "setup" });
+  const url = `https://api.apple-cloudkit.com/database/1/${CONTAINER}/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(token)}`;
+  const response = await fetch(url, {
+    method: "POST", headers: { "Content-Type": "application/json" }, referrerPolicy: "no-referrer", cache: "no-store",
+    body: JSON.stringify({ records: names.map(recordName => ({ recordName })), desiredKeys: ["payload", "part", "parts", "expiresAt"] })
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  const json = await response.json();
+  return json.records || [];
+}
+
+const gone = record => !record || record.serverErrorCode;
+
+async function open() {
+  const match = /^#(1d?)\.([0-9a-f]{32})\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  if (!match) return showState(t("invalid"), t("invalidText"));
+  const environment = match[1] === "1d" ? "development" : "production";
+  const token = match[2];
+  const keyBytes = base64UrlToBytes(match[3]);
+  if (!window.crypto || !crypto.subtle) return showState(t("failed"), t("failedText"));
+
+  let first;
+  try {
+    [first] = await lookup(environment, [`${token}-0`]);
+  } catch (error) {
+    return showState(error.kind === "setup" ? t("failed") : t("failed"), error.kind === "setup" ? t("setup") : t("failedText"));
+  }
+  if (gone(first)) return showState(t("gone"), t("goneText"));
+  const fields = first.fields;
+  if (fields.expiresAt && fields.expiresAt.value <= Date.now()) return showState(t("expired"), t("goneText"));
+  const count = fields.parts.value;
+  let records = [first];
+  if (count > 1) {
+    try {
+      const rest = await lookup(environment, Array.from({ length: count - 1 }, (_, i) => `${token}-${i + 1}`));
+      if (rest.some(gone)) return showState(t("gone"), t("goneText"));
+      records = records.concat(rest);
+    } catch (error) {
+      return showState(t("failed"), t("failedText"));
+    }
+  }
+  records.sort((a, b) => a.fields.part.value - b.fields.part.value);
+  const chunks = records.map(r => base64UrlToBytes(r.fields.payload.value.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")));
+  const sealed = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+  let offset = 0;
+  for (const c of chunks) { sealed.set(c, offset); offset += c.length; }
+
+  let payload;
+  try {
+    const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: sealed.slice(0, 12) }, key, sealed.slice(12));
+    payload = JSON.parse(new TextDecoder().decode(plain));
+  } catch (error) {
+    return showState(t("invalid"), t("invalidText"));
+  }
+  if (payload.expiresAt <= Date.now()) return showState(t("expired"), t("goneText"));
+  render(payload);
+}
+
+function render(payload) {
+  lang = pickLanguage(payload.language) || lang;
+  document.documentElement.lang = lang;
+  const dateTime = ms => new Date(ms).toLocaleString(lang, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  document.title = payload.title || t("title");
+  const header = el("header", {}, [
+    el("h1", {}, payload.title || t("title")),
+    el("div", { class: "muted" }, `${t("period")}: ${payload.period}`),
+    el("div", { class: "muted" }, `${t("created")} ${dateTime(payload.createdAt)} · ${t("expires")} ${dateTime(payload.expiresAt)}`)
+  ]);
+  const pages = payload.pages.map((data, i) =>
+    el("img", { class: "page", src: "data:image/jpeg;base64," + data, alt: t("page").replace("%d", i + 1), loading: i < 2 ? "eager" : "lazy" }));
+  app.replaceChildren(header, el("div", { class: "notice" }, t("notice")), ...pages, el("footer", {}, "XUHERA"));
+}
+
+open();
+window.addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
